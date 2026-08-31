@@ -14,7 +14,9 @@ network service or API key.
 
 Single English words prefer the bundled ECDICT dictionary. It can provide
 phonetics, Chinese meanings, English definitions, parts of speech, and word
-forms without Python or network access.
+forms without Python or network access. The dictionary is compressed into
+shards, and the background worker loads only the shard needed for the current
+word rather than holding the complete dictionary in memory.
 
 ## Translate text
 
@@ -22,6 +24,10 @@ forms without Python or network access.
 2. Choose **Translate** in the inline toolbar.
 3. A single English word may show dictionary details and **Save to Wordbook**.
 4. Longer text is sent to the configured sentence-translation provider.
+
+Choose Argos, LibreTranslate, or DeepSeek directly in **Show panel →
+Translation**. Invalid provider values are rejected rather than being treated
+as a network fallback.
 
 Translation responses are associated with the selected text and active PDF so
 an older asynchronous response cannot replace a newer one.

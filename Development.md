@@ -26,10 +26,12 @@ for product and engineering constraints.
 
 ## Local setup
 
+Use Node.js 20.19 or newer, or Node.js 22.12+.
+
 ```bash
 git clone https://github.com/WORMMMMMM/inleaf-reader.git
 cd inleaf-reader
-npm install
+npm ci
 npm run compile
 ```
 

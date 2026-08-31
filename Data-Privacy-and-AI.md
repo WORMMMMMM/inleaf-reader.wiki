@@ -2,15 +2,30 @@
 
 ## Local sidecar files
 
-For `paper.pdf`, Inleaf Reader creates ordinary files beside the document:
+For `paper.pdf`, Inleaf Reader automatically maintains versioned JSON files
+beside the document:
 
 ```text
 .inleaf-reader/
   paper.pdf.annotations.json
-  paper.pdf.annotations.md
-  paper.pdf.annotated.pdf
   paper.pdf.wordbook.json
   paper.pdf.progress.json
+```
+
+Markdown and annotated-PDF files are optional exports created only when you
+request them:
+
+```text
+paper.pdf.annotations.md
+paper.pdf.annotated.pdf
+```
+
+The top-level JSON shapes are:
+
+```json
+{ "schemaVersion": 1, "annotations": [] }
+{ "schemaVersion": 1, "words": [] }
+{ "schemaVersion": 1, "progress": { "page": 12, "updatedAt": "..." } }
 ```
 
 This directory is deliberately portable. You can back it up or synchronize it
@@ -21,7 +36,11 @@ with Git, iCloud Drive, Dropbox, Syncthing, or another file-sync tool.
 - JSON changes are serialized so overlapping actions do not overwrite each
   other.
 - Files are replaced atomically after a valid new version is ready.
-- The previous valid JSON may be retained as a `.bak` recovery copy.
+- Every JSON file is validated when read and the previous valid version is
+  retained as a `.bak` recovery copy.
+- If current JSON is invalid, Inleaf Reader restores a valid backup and keeps
+  the unreadable file with a `.corrupt-<timestamp>` suffix.
+- Legacy unversioned sidecars are migrated automatically.
 - Moving or renaming a PDF uses a lightweight content fingerprint to locate
   missing sidecars.
 - Existing files at a destination are never overwritten during recovery.

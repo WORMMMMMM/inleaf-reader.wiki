@@ -54,8 +54,8 @@ folder containing your PDFs:
 
 ```bash
 cd /path/to/inleaf-reader
-npm run compile
-npx --yes @vscode/vsce package --no-dependencies --out /tmp/inleaf-reader.vsix
+npm ci
+npm run package:vsix -- --out /tmp/inleaf-reader.vsix
 code --install-extension /tmp/inleaf-reader.vsix --force
 ```
 
